@@ -156,7 +156,7 @@ public class Login {
         if (result.equals("User successfully registered!")) {
             System.out.println("\n--- LOGIN ---");
             System.out.print("Enter Username: ");
-            String loginUser = scanner.nextLine();
+            String loginUser = scanner.nextLine
             System.out.print("Enter Password: ");
             String loginPass = scanner.nextLine();
             
@@ -167,3 +167,26 @@ public class Login {
         scanner.close();
     }
 }2
+public static void runTests() {
+        // your existing test code...
+    }
+    
+    // ========== NEW GETTER METHODS FOR PART 2 ==========
+    
+    public String getStoredFirstName() {
+        return storedFirstName;
+    }
+    
+    public String getStoredLastName() {
+        return storedLastName;
+    }
+    
+    public String getStoredUsername() {
+        return storedUsername;
+    }
+    
+    public boolean isLoggedIn() {
+        return storedUsername != null;
+    }
+    
+}  // END OF CLASS
