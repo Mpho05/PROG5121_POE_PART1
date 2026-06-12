@@ -19,11 +19,21 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
     
-    - name: Compile Java files
+    - name: Download JSON library
       run: |
-        javac Login.java
-        javac Message.java
-        javac QuickChat.java
+        wget https://repo1.maven.org/maven2/org/json/json/20230227/json-20230227.jar
     
-    - name: Run QuickChat help
-      run: echo "Compilation successful!"
+    - name: Compile Login.java
+      run: javac Login.java
+    
+    - name: Compile Message.java
+      run: javac -cp ".:json-20230227.jar" Message.java
+    
+    - name: Compile QuickChat.java
+      run: javac -cp ".:json-20230227.jar" QuickChat.java
+    
+    - name: Compile MessageStorage.java
+      run: javac -cp ".:json-20230227.jar" MessageStorage.java
+    
+    - name: Verify compilation
+      run: echo "All files compiled successfully!"
